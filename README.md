@@ -15,7 +15,7 @@
 
 ## 如何使用
 
-[下载技能包](https://github.com/wjialu564-bit/marvis-year-in-review-2026/raw/refs/heads/main/marvis-2026.zip)，发送给 Marvis，输入：
+[下载技能包](https://github.com/ppa768014-eng/marvis-year-in-review-2026/raw/refs/heads/main/marvis-2026.zip)，发送给 Marvis，输入：
 
 > 小马，生成我的2026年度报告。
 
