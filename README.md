@@ -15,11 +15,13 @@
 
 ## 如何使用
 
-[下载技能包](https://github.com/ppa768014-eng/marvis-year-in-review-2026/raw/refs/heads/main/marvis-2026.zip)，发送给 Marvis，输入：
+[下载技能包](./marvis-2026.zip?raw=true)，发送给 Marvis，输入：
 
 > 小马，生成我的2026年度报告。
 
 即可获得三张年度海报和一份完整的 HTML 报告。
+
+出图时需要联网下载三张固定底图；生成后的 HTML 报告仍可离线打开。
 
 ## 关于数据与隐私
 

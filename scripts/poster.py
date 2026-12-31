@@ -1,6 +1,7 @@
 from PIL import Image,ImageFont,ImageDraw
 from pathlib import Path
 import os,sys,re,json,datetime
+if len(sys.argv)!=4:sys.exit('用法：python3 scripts/poster.py <card.json> <输出目录> <已下载底图目录>')
 data=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
 target=Path(sys.argv[2])
 if not data.get('night'):data.pop('night',None)
@@ -17,7 +18,7 @@ for h,t in data['finds']:
  original('finds',t)
 for k in ("what","line"):
  if data.get("night",{}).get(k):original("night."+k,data["night"][k])
-base=Path(__file__).resolve().parent.parent/'assets'
+base=Path(sys.argv[3])
 def safe(t):
  if not isinstance(t,str) or not t.strip() or re.search(r'/Users/|/home/|[a-zA-Z]:\\|https?://|[\w.+-]+@[\w.-]+|(?<!\d)1[3-9]\d{9}(?!\d)',t):raise ValueError('请核对原稿和脱敏')
  return t.strip()
@@ -61,7 +62,14 @@ if len(data['finds'])!=3:raise ValueError('需三条发现')
 print('Font:',*font(45).getname(), 'index',idx)
 pages=[]
 def page(number):
-    image=Image.open(base/f'page{number}.png').convert('RGB')
+    path=base/f'page{number}.png'
+    try:
+        with Image.open(path) as template:
+            if template.format!='PNG' or template.size!=(1080,1920):
+                raise ValueError('底图必须为 1080×1920 的 PNG')
+            image=template.convert('RGB')
+    except (OSError, ValueError) as exc:
+        raise ValueError(f'{path.name} 无法用作底图：{exc}') from exc
     pages.append(image)
     return ImageDraw.Draw(image)
 
